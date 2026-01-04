@@ -1,6 +1,6 @@
 package org.example.dtos;
 
-import org.example.models.NotificationType;
+import org.example.models.NotificationChannelType;
 
 public class NotifyUserResponseDTO {
 
@@ -23,9 +23,15 @@ public class NotifyUserResponseDTO {
     private String responseMessage;
     private ResponseStatus responseStatus;
 
-    public static NotifyUserResponseDTO from (long userId , NotificationType notificationType) {
+    public static NotifyUserResponseDTO failure(long userId , NotificationChannelType notificationChannelType, String reason) {
         NotifyUserResponseDTO notifyUserResponseDTO = new NotifyUserResponseDTO();
-        notifyUserResponseDTO.setResponseMessage("Notification sent to user " + userId + " via " + notificationType);
+        notifyUserResponseDTO.setResponseMessage("Notification failed: " + reason);
+        notifyUserResponseDTO.setResponseStatus(ResponseStatus.FAILURE);
+        return notifyUserResponseDTO;
+    }
+    public static NotifyUserResponseDTO success(long userId , NotificationChannelType notificationChannelType) {
+        NotifyUserResponseDTO notifyUserResponseDTO = new NotifyUserResponseDTO();
+        notifyUserResponseDTO.setResponseMessage("Notification succeeded: ");
         notifyUserResponseDTO.setResponseStatus(ResponseStatus.SUCCESS);
         return notifyUserResponseDTO;
     }

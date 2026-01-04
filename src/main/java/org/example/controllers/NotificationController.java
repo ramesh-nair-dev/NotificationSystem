@@ -2,32 +2,27 @@ package org.example.controllers;
 
 import org.example.dtos.NotifyUserRequestDTO;
 import org.example.dtos.NotifyUserResponseDTO;
-import org.example.services.NotificationServices;
-import org.example.utils.NotificationUtils;
+import org.example.services.NotificationService;
+import org.example.utils.NotificationRequestValidator;
 
 public class NotificationController {
 
-    private NotificationServices notificationServices;
+    private NotificationService notificationService;
+    private NotificationRequestValidator notificationRequestValidator;
 
 
     public NotificationController(
-            NotificationServices notificationServices
+            NotificationService notificationService,
+            NotificationRequestValidator notificationRequestValidator
     ) {
-        this.notificationServices = notificationServices;
+        this.notificationService = notificationService;
+        this.notificationRequestValidator = notificationRequestValidator;
     }
 
     public NotifyUserResponseDTO notifyUser(
             NotifyUserRequestDTO notifyUserRequestDTO
     ) {
-        NotificationUtils.checkValidNotificationChannelType(notifyUserRequestDTO.getNotificationType());
-        NotificationUtils.checkValidUSerId(notifyUserRequestDTO.getUserID());
-        NotificationUtils.checkValidMessage(notifyUserRequestDTO.getMessage());
-        try{
-            return notificationServices.notifyUser(notifyUserRequestDTO);
-        }
-        catch(Exception e){
-            throw new RuntimeException("Failed to send notification: " + e.getMessage());
-        }
-
+        notificationRequestValidator.validate(notifyUserRequestDTO);
+        return notificationService.notifyUser(notifyUserRequestDTO);
     }
 }

@@ -1,6 +1,6 @@
 package org.example.models;
 
-public enum NotificationType {
+public enum NotificationChannelType {
     EMAIL,
     SMS,
     PUSH_NOTIFICATION

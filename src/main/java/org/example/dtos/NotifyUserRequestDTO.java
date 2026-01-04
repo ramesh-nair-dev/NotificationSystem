@@ -1,11 +1,11 @@
 package org.example.dtos;
 
-import org.example.models.NotificationType;
+import org.example.models.NotificationChannelType;
 
 public class NotifyUserRequestDTO {
     private long userID;
     private String message;
-    private NotificationType notificationType;
+    private NotificationChannelType notificationChannelType;
 
     public long getUserID() {
         return userID;
@@ -23,11 +23,11 @@ public class NotifyUserRequestDTO {
         this.message = message;
     }
 
-    public NotificationType getNotificationType() {
-        return notificationType;
+    public NotificationChannelType getNotificationChannelTypeType() {
+        return notificationChannelType;
     }
 
-    public void setNotificationType(NotificationType notificationType) {
-        this.notificationType = notificationType;
+    public void setNotificationChannelType(NotificationChannelType notificationChannelType) {
+        this.notificationChannelType = notificationChannelType;
     }
 }

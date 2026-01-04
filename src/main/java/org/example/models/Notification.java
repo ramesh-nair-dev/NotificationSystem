@@ -3,7 +3,7 @@ package org.example.models;
 public class Notification extends BaseClass {
     private long userID;
     private String message;
-    private NotificationType type;
+    private NotificationChannelType type;
 
     public long getUserID() {
         return userID;
@@ -21,11 +21,11 @@ public class Notification extends BaseClass {
         this.message = message;
     }
 
-    public NotificationType getType() {
+    public NotificationChannelType getType() {
         return type;
     }
 
-    public void setType(NotificationType type) {
+    public void setType(NotificationChannelType type) {
         this.type = type;
     }
 }
